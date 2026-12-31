@@ -1,0 +1,48 @@
+# Purpose: Minimal JWT helpers (issue/verify/refresh). Depends on PyJWT.
+"""
+Usage:
+  from jwt_auth import issue_tokens, verify_access_token
+"""
+import time
+import jwt  # pip: PyJWT
+from typing import Dict
+
+JWT_ALGO = "HS256"
+JWT_ACCESS_EXP = 15 * 60     # seconds
+JWT_REFRESH_EXP = 7 * 24 * 3600
+
+def issue_tokens(user_id: str, secret: str, extra: Dict = None):
+    now = int(time.time())
+    access = {
+        "sub": user_id,
+        "iat": now,
+        "exp": now + JWT_ACCESS_EXP,
+        **(extra or {})
+    }
+    refresh = {
+        "sub": user_id,
+        "iat": now,
+        "exp": now + JWT_REFRESH_EXP,
+        "type": "refresh"
+    }
+    access_token = jwt.encode(access, secret, algorithm=JWT_ALGO)
+    refresh_token = jwt.encode(refresh, secret, algorithm=JWT_ALGO)
+    return {"access_token": access_token, "refresh_token": refresh_token}
+
+def verify_access_token(token: str, secret: str):
+    try:
+        payload = jwt.decode(token, secret, algorithms=[JWT_ALGO])
+        if payload.get("type") == "refresh":
+            raise jwt.InvalidTokenError("Expected access token, got refresh token")
+        return payload
+    except jwt.PyJWTError as e:
+        raise ValueError(str(e))
+
+def verify_refresh_token(token: str, secret: str):
+    try:
+        payload = jwt.decode(token, secret, algorithms=[JWT_ALGO])
+        if payload.get("type") != "refresh":
+            raise jwt.InvalidTokenError("Expected refresh token")
+        return payload
+    except jwt.PyJWTError as e:
+        raise ValueError(str(e))

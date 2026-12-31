@@ -1,0 +1,23 @@
+# Purpose: Server-side session helpers using Flask-Session.
+"""
+Usage:
+  from session_auth import init_session, login_user, logout_user, current_user_id
+"""
+from flask import session
+from flask_session import Session
+
+def init_session(app, session_dir: str):
+    app.config.setdefault("SESSION_TYPE", "filesystem")
+    app.config.setdefault("SESSION_FILE_DIR", session_dir)
+    app.config.setdefault("SESSION_PERMANENT", False)
+    Session(app)
+
+def login_user(user_id: str):
+    session.clear()
+    session["user_id"] = user_id
+
+def logout_user():
+    session.clear()
+
+def current_user_id():
+    return session.get("user_id")

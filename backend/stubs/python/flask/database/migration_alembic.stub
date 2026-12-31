@@ -1,0 +1,34 @@
+# Purpose: Minimal alembic env.py template snippet (to be placed in alembic/env.py)
+"""
+Usage:
+  - Place this snippet into generated project's alembic/env.py
+  - Generator should replace the import to point at project's Base
+"""
+from logging.config import fileConfig
+from sqlalchemy import engine_from_config, pool
+from alembic import context
+
+config = context.config
+fileConfig(config.config_file_name)
+
+# generator must replace the import below with the generated project's Base import
+from myapp.database import Base  # <-- generator should replace this
+target_metadata = Base.metadata
+
+def run_migrations_offline():
+    url = config.get_main_option("sqlalchemy.url")
+    context.configure(url=url, target_metadata=target_metadata, literal_binds=True)
+    with context.begin_transaction():
+        context.run_migrations()
+
+def run_migrations_online():
+    connectable = engine_from_config(config.get_section(config.config_ini_section), prefix="sqlalchemy.", poolclass=pool.NullPool)
+    with connectable.connect() as connection:
+        context.configure(connection=connection, target_metadata=target_metadata)
+        with context.begin_transaction():
+            context.run_migrations()
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()

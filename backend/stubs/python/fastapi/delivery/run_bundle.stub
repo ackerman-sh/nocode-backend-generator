@@ -1,0 +1,9 @@
+# Delivery Bundle
+
+Generated delivery assets should include:
+
+- `setup_and_run.sh`
+- `setup_and_run.ps1`
+- `docker-compose.yml`
+- `Dockerfile`
+- `RUN_PROFILE.json`

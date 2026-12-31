@@ -1,0 +1,18 @@
+# Purpose: Simple X-CSRF-Token header validation decorator (compatible with your approach).
+"""
+Usage:
+  from csrf_protection import csrf_protect
+"""
+from functools import wraps
+from flask import request, session, jsonify
+
+def csrf_protect(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        if request.method in ["POST", "PUT", "PATCH", "DELETE"]:
+            sent = request.headers.get("X-CSRF-Token")
+            expected = session.get("csrf_token")
+            if not expected or sent != expected:
+                return jsonify({"error": "CSRF token missing or invalid"}), 400
+        return f(*args, **kwargs)
+    return wrapper

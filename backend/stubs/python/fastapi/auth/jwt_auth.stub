@@ -1,0 +1,18 @@
+# Purpose: JWT auth helpers for FastAPI services.
+from datetime import datetime, timedelta, timezone
+
+from jose import jwt
+
+
+JWT_SECRET_ENV = "{{JWT_SECRET_ENV}}"
+ACCESS_TOKEN_EXPIRE_MINUTES = {{ACCESS_TOKEN_EXPIRE_MINUTES}}
+ALGORITHM = "HS256"
+
+
+def create_access_token(subject: str, secret: str) -> str:
+    expires_at = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    payload = {
+        "sub": subject,
+        "exp": expires_at,
+    }
+    return jwt.encode(payload, secret, algorithm=ALGORITHM)

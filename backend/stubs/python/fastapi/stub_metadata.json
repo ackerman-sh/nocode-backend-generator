@@ -1,0 +1,327 @@
+{
+  "python.fastapi.config.env_loader": {
+    "module_key": "python.fastapi.config.env_loader",
+    "module_name": "env_loader",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "config",
+    "description": "Environment loader and settings bootstrap for FastAPI projects",
+    "is_optional": false,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/config/env_loader.stub",
+    "file_templates": [
+      {
+        "target_path": "app/core/config.py",
+        "template": "stubs/python/fastapi/config/env_loader.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [
+      { "name": "python-dotenv", "spec": ">=1.0", "ecosystem": "pip" },
+      { "name": "pydantic-settings", "spec": ">=2.4", "ecosystem": "pip" }
+    ],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 10
+  },
+  "python.fastapi.api.router_structure": {
+    "module_key": "python.fastapi.api.router_structure",
+    "module_name": "router_structure",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "api",
+    "description": "APIRouter-based endpoint structure and registration",
+    "is_optional": false,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/api/router_structure.stub",
+    "file_templates": [
+      {
+        "target_path": "app/api/router.py",
+        "template": "stubs/python/fastapi/api/router_structure.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [
+      { "name": "fastapi", "spec": ">=0.115", "ecosystem": "pip" }
+    ],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 10
+  },
+  "python.fastapi.api.error_handler": {
+    "module_key": "python.fastapi.api.error_handler",
+    "module_name": "error_handler",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "api",
+    "description": "Centralized exception handling and API error responses for FastAPI",
+    "is_optional": false,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/api/error_handler.stub",
+    "file_templates": [
+      {
+        "target_path": "app/core/errors.py",
+        "template": "stubs/python/fastapi/api/error_handler.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 9
+  },
+  "python.fastapi.auth.jwt_auth": {
+    "module_key": "python.fastapi.auth.jwt_auth",
+    "module_name": "jwt_auth",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "auth",
+    "description": "OAuth2/JWT authentication flow for FastAPI services",
+    "is_optional": false,
+    "is_dynamic": true,
+    "stub_path": "stubs/python/fastapi/auth/jwt_auth.stub",
+    "file_templates": [
+      {
+        "target_path": "app/auth/security.py",
+        "template": "stubs/python/fastapi/auth/jwt_auth.stub",
+        "placeholders": ["JWT_SECRET_ENV", "ACCESS_TOKEN_EXPIRE_MINUTES"]
+      }
+    ],
+    "dependencies": [
+      { "name": "python-jose", "spec": "[cryptography]>=3.3", "ecosystem": "pip" },
+      { "name": "passlib", "spec": "[bcrypt]>=1.7", "ecosystem": "pip" },
+      { "name": "python-multipart", "spec": ">=0.0.9", "ecosystem": "pip" }
+    ],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "JWT_SECRET_ENV": { "type": "string", "default": "JWT_SECRET" },
+        "ACCESS_TOKEN_EXPIRE_MINUTES": { "type": "integer", "default": 30 }
+      }
+    },
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 10
+  },
+  "python.fastapi.database.sqlalchemy_connector": {
+    "module_key": "python.fastapi.database.sqlalchemy_connector",
+    "module_name": "sqlalchemy_connector",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "database",
+    "description": "SQLAlchemy engine and session dependency wiring for FastAPI",
+    "is_optional": false,
+    "is_dynamic": true,
+    "stub_path": "stubs/python/fastapi/database/sqlalchemy_connector.stub",
+    "file_templates": [
+      {
+        "target_path": "app/db/session.py",
+        "template": "stubs/python/fastapi/database/sqlalchemy_connector.stub",
+        "placeholders": ["DATABASE_URL"]
+      }
+    ],
+    "dependencies": [
+      { "name": "SQLAlchemy", "spec": ">=2.0", "ecosystem": "pip" },
+      { "name": "pymysql", "spec": ">=1.1", "ecosystem": "pip" }
+    ],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "DATABASE_URL": { "type": "string", "default": "sqlite:///./dev.db" }
+      }
+    },
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 10
+  },
+  "python.fastapi.database.migration_alembic": {
+    "module_key": "python.fastapi.database.migration_alembic",
+    "module_name": "migration_alembic",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "database",
+    "description": "Alembic migration wiring for FastAPI/SQLAlchemy projects",
+    "is_optional": true,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/database/migration_alembic.stub",
+    "file_templates": [
+      {
+        "target_path": "alembic/env.py",
+        "template": "stubs/python/fastapi/database/migration_alembic.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [
+      { "name": "alembic", "spec": ">=1.13", "ecosystem": "pip" }
+    ],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 8
+  },
+  "python.fastapi.security.cors_setup": {
+    "module_key": "python.fastapi.security.cors_setup",
+    "module_name": "cors_setup",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "security",
+    "description": "CORS middleware and allowed origins configuration for FastAPI",
+    "is_optional": false,
+    "is_dynamic": true,
+    "stub_path": "stubs/python/fastapi/security/cors_setup.stub",
+    "file_templates": [
+      {
+        "target_path": "app/core/cors.py",
+        "template": "stubs/python/fastapi/security/cors_setup.stub",
+        "placeholders": ["CORS_ORIGINS"]
+      }
+    ],
+    "dependencies": [],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "CORS_ORIGINS": { "type": "string", "default": "http://localhost:5173,http://127.0.0.1:5173" }
+      }
+    },
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 9
+  },
+  "python.fastapi.security.rate_limit": {
+    "module_key": "python.fastapi.security.rate_limit",
+    "module_name": "rate_limit",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "security",
+    "description": "Request throttling strategy for FastAPI APIs",
+    "is_optional": true,
+    "is_dynamic": true,
+    "stub_path": "stubs/python/fastapi/security/rate_limit.stub",
+    "file_templates": [
+      {
+        "target_path": "app/core/rate_limit.py",
+        "template": "stubs/python/fastapi/security/rate_limit.stub",
+        "placeholders": ["RATE_LIMIT_PER_MINUTE"]
+      }
+    ],
+    "dependencies": [
+      { "name": "slowapi", "spec": ">=0.1.9", "ecosystem": "pip" }
+    ],
+    "config_schema": {
+      "type": "object",
+      "properties": {
+        "RATE_LIMIT_PER_MINUTE": { "type": "integer", "default": 60 }
+      }
+    },
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 8
+  },
+  "python.fastapi.skeleton.app_bootstrap": {
+    "module_key": "python.fastapi.skeleton.app_bootstrap",
+    "module_name": "app_bootstrap",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "skeleton",
+    "description": "Application bootstrap and default router wiring for FastAPI builds",
+    "is_optional": false,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/skeleton/app_bootstrap.stub",
+    "file_templates": [
+      {
+        "target_path": "app/main.py",
+        "template": "stubs/python/fastapi/skeleton/app_bootstrap.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [
+      { "name": "fastapi", "spec": ">=0.115", "ecosystem": "pip" }
+    ],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 10
+  },
+  "python.fastapi.server.runtime_profile": {
+    "module_key": "python.fastapi.server.runtime_profile",
+    "module_name": "runtime_profile",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "server",
+    "description": "Runtime profile contract for FastAPI local and container execution",
+    "is_optional": false,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/server/runtime_profile.stub",
+    "file_templates": [
+      {
+        "target_path": "RUN_PROFILE.json",
+        "template": "stubs/python/fastapi/server/runtime_profile.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 8
+  },
+  "python.fastapi.frontend.api_contract": {
+    "module_key": "python.fastapi.frontend.api_contract",
+    "module_name": "api_contract",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "frontend",
+    "description": "Frontend handoff contract for generated FastAPI projects",
+    "is_optional": true,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/frontend/api_contract.stub",
+    "file_templates": [
+      {
+        "target_path": "FRONTEND_HANDOFF.md",
+        "template": "stubs/python/fastapi/frontend/api_contract.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 7
+  },
+  "python.fastapi.delivery.run_bundle": {
+    "module_key": "python.fastapi.delivery.run_bundle",
+    "module_name": "run_bundle",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "delivery",
+    "description": "Delivery bundle manifest for generated run scripts and Docker assets",
+    "is_optional": true,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/delivery/run_bundle.stub",
+    "file_templates": [
+      {
+        "target_path": "START_HERE.md",
+        "template": "stubs/python/fastapi/delivery/run_bundle.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 6
+  },
+  "python.fastapi.quality.smoke_suite": {
+    "module_key": "python.fastapi.quality.smoke_suite",
+    "module_name": "smoke_suite",
+    "framework_language": "python",
+    "framework_choice": "fastapi",
+    "category": "quality",
+    "description": "Basic HTTP smoke suite for generated FastAPI APIs",
+    "is_optional": true,
+    "is_dynamic": false,
+    "stub_path": "stubs/python/fastapi/quality/smoke_suite.stub",
+    "file_templates": [
+      {
+        "target_path": "smoke_test.sh",
+        "template": "stubs/python/fastapi/quality/smoke_suite.stub",
+        "placeholders": []
+      }
+    ],
+    "dependencies": [],
+    "config_schema": {},
+    "compatibility": { "languages": ["python"], "frameworks": ["fastapi"] },
+    "priority": 6
+  }
+}

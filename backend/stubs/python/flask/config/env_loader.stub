@@ -1,0 +1,19 @@
+# Purpose: dotenv loader and Config class pattern (DEV/PROD).
+"""
+Usage:
+  from env_loader import Config, init_config
+"""
+import os
+from dotenv import load_dotenv
+
+load_dotenv()  # loads .env in project root
+
+class Config:
+    SECRET_KEY = os.getenv("FLASK_SECRET_KEY", "change_me")
+    DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./dev.db")
+    DEBUG = os.getenv("DEBUG", "true").lower() in ("1", "true")
+    SESSION_TYPE = os.getenv("SESSION_TYPE", "filesystem")
+    # Add other common config keys here
+
+def init_config(app):
+    app.config.from_object(Config)

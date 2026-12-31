@@ -1,0 +1,8 @@
+{
+  "framework": "flask",
+  "runtime": "gunicorn",
+  "local_run_command": "python app.py",
+  "docker_run_command": "docker compose up --build",
+  "health_path": "/api/health",
+  "meta_path": "/api/meta"
+}

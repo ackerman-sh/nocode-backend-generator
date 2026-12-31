@@ -1,0 +1,42 @@
+# Purpose: Thin Redis cache wrapper + decorator (requires redis-py).
+"""
+Usage:
+  from redis_cache import cache_get, cache_set, cached
+"""
+import functools
+import json
+
+try:
+    import redis  # pip: redis
+except Exception:
+    redis = None
+
+REDIS_URL = "{{REDIS_URL}}"  # generator replace
+
+def _client():
+    if not redis:
+        raise RuntimeError("redis package not available")
+    return redis.StrictRedis.from_url(REDIS_URL, decode_responses=True)
+
+def cache_get(key):
+    c = _client()
+    v = c.get(key)
+    return json.loads(v) if v else None
+
+def cache_set(key, value, ex=None):
+    c = _client()
+    c.set(key, json.dumps(value), ex=ex)
+
+def cached(ttl=60):
+    def deco(fn):
+        @functools.wraps(fn)
+        def wrapper(*args, **kwargs):
+            key = f"cache:{fn.__module__}:{fn.__name__}:{args}:{kwargs}"
+            val = cache_get(key)
+            if val is not None:
+                return val
+            out = fn(*args, **kwargs)
+            cache_set(key, out, ex=ttl)
+            return out
+        return wrapper
+    return deco

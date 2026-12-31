@@ -1,0 +1,8 @@
+# Purpose: request throttling settings placeholder for FastAPI.
+from slowapi import Limiter
+from slowapi.util import get_remote_address
+
+
+RATE_LIMIT_PER_MINUTE = {{RATE_LIMIT_PER_MINUTE}}
+
+limiter = Limiter(key_func=get_remote_address, default_limits=[f"{RATE_LIMIT_PER_MINUTE}/minute"])

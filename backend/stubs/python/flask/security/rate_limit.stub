@@ -1,0 +1,38 @@
+# Purpose: Very small in-memory rate limiter for demo. Replace with Redis-based limiter in prod.
+"""
+Usage:
+  from rate_limit import rate_limit
+"""
+import time
+from functools import wraps
+from flask import request, jsonify
+
+# rate window in seconds and max requests per window
+RATE_WINDOW = 60
+RATE_MAX = 30
+
+# naive store: {(ip, endpoint): [timestamps]}
+_STORE = {}
+
+def _prune(key, now):
+    lst = _STORE.get(key, [])
+    cutoff = now - RATE_WINDOW
+    lst = [t for t in lst if t > cutoff]
+    _STORE[key] = lst
+    return lst
+
+def rate_limit(max_requests: int = RATE_MAX, window: int = RATE_WINDOW):
+    def deco(f):
+        @wraps(f)
+        def wrapper(*args, **kwargs):
+            now = int(time.time())
+            ip = request.remote_addr or "anon"
+            key = (ip, request.endpoint)
+            lst = _prune(key, now)
+            if len(lst) >= max_requests:
+                return jsonify({"error": "rate_limited"}), 429
+            lst.append(now)
+            _STORE[key] = lst
+            return f(*args, **kwargs)
+        return wrapper
+    return deco

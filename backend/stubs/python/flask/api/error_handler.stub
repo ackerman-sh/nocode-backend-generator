@@ -1,0 +1,29 @@
+# Purpose: Centralized JSON error handling for API.
+"""
+Usage:
+  from error_handler import register_error_handlers
+"""
+from flask import jsonify
+
+class APIError(Exception):
+    def __init__(self, message, status=400, code=None):
+        super().__init__(message)
+        self.message = message
+        self.status = status
+        self.code = code
+
+def register_error_handlers(app):
+    @app.errorhandler(APIError)
+    def handle_api_error(err):
+        payload = {"error": err.message}
+        if err.code:
+            payload["code"] = err.code
+        return jsonify(payload), err.status
+
+    @app.errorhandler(404)
+    def not_found(err):
+        return jsonify({"error": "not_found"}), 404
+
+    @app.errorhandler(500)
+    def internal(err):
+        return jsonify({"error": "internal_server_error"}), 500

@@ -1,0 +1,10 @@
+# Minimal requirements.txt for demo. Generator may expand per-module.
+Flask>=2.1
+Flask-Session>=0.4
+PyJWT>=2.0
+SQLAlchemy>=1.4
+alembic>=1.11
+python-dotenv>=1.0
+redis>=4.0
+werkzeug>=2.1
+boto3>=1.26  # optional - S3 integrations

@@ -1,0 +1,19 @@
+# Purpose: Example blueprint layout and registration helper.
+"""
+Usage:
+  from blueprint_structure import register_api_blueprints
+"""
+from flask import Blueprint, jsonify
+
+def make_example_bp():
+    bp = Blueprint("example", __name__, url_prefix="/api/example")
+
+    @bp.route("/", methods=["GET"])
+    def hello():
+        return jsonify({"message": "example ok"}), 200
+
+    return bp
+
+def register_api_blueprints(app):
+    app.register_blueprint(make_example_bp())
+    # generator: register other blueprints here

@@ -1,0 +1,9 @@
+# Frontend Handoff Contract
+
+This stub defines the backend-to-frontend handoff contract for generated Flask projects.
+
+- Base API path: `/api`
+- Health path: `/api/health`
+- Metadata path: `/api/meta`
+- Authentication: architecture-driven
+- Endpoints: generated from the saved blueprint

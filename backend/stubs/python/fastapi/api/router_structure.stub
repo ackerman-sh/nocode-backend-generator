@@ -1,0 +1,15 @@
+# Purpose: central router registration pattern for generated FastAPI APIs.
+from fastapi import APIRouter
+
+
+api_router = APIRouter(prefix="/api")
+
+
+@api_router.get("/health", tags=["meta"])
+async def healthcheck():
+    return {"status": "ok"}
+
+
+@api_router.get("/meta", tags=["meta"])
+async def metadata():
+    return {"service": "generated-fastapi", "status": "ready"}
