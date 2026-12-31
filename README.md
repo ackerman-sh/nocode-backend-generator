@@ -1,6 +1,29 @@
 # No-Code Backend Generator
 
-Design a backend in a React canvas, validate module connections and generate a Flask or FastAPI workspace. Inspect generated files in the browser or download a project archive.
+**Draw a backend, check how its parts fit together, and generate a Flask or FastAPI project you can inspect.**
+
+## Why I built it
+
+Starting a new API often means repeating the same setup work. I have to choose a framework, connect a database, lay out the files, and make sure the dependencies match. A diagram helps me think through those choices, but I still have to translate it into code.
+
+I wanted the diagram itself to be the starting point for the project.
+
+## How a diagram becomes code
+
+| Stage | What the tool does |
+| --- | --- |
+| Design | The React editor saves modules, their settings, and the connections between them. |
+| Validate | The backend checks the saved design before generation. If a connection or setting is invalid, the editor can show what needs attention. |
+| Generate | Framework templates create the project structure, dependencies, and configuration files. |
+| Review | Browse the generated files, inspect the generation history, or download the workspace as an archive. |
+
+### Where optional AI fits
+
+The template generator works without an API key. If you enable Gemini, the generator checks proposed files against reserved paths and validates Python syntax. The generation manifest records which files came from templates, which additions were accepted, and which were skipped.
+
+## First project
+
+After starting both services, create a Flask project and save the starter canvas. Generate it with AI disabled, then open the workspace preview and compare the dependency file with the modules on the canvas. This gives you a baseline before adding custom logic.
 
 ## Backend
 
